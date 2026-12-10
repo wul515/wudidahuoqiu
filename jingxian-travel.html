@@ -349,9 +349,27 @@
         }
         .footer .seal-mark::after { content:''; position:absolute; inset:2px; border:1px solid rgba(255,253,247,.5); border-radius:4px; }
         .footer .proj-note { color: var(--ink-light); }
+
+        /* ===== 冬季飘雪（纯装饰，不拦截点击） ===== */
+        #snow { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+        #snow .flake {
+            position: absolute; top: -14px; display: block;
+            background: #fff; border-radius: 50%;
+            box-shadow: 0 0 3px 1px rgba(150,170,180,.45);
+            animation: snowfall linear infinite;
+            will-change: transform;
+        }
+        @keyframes snowfall {
+            0%   { transform: translate3d(0, -14px, 0) rotate(0deg); }
+            100% { transform: translate3d(var(--drift, 30px), 106vh, 0) rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
     </style>
 </head>
 <body>
+
+<!-- 冬季飘雪装饰层 -->
+<div id="snow" aria-hidden="true"></div>
 
 <!-- SVG 图标库（统一线性风格） -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -391,7 +409,7 @@
                 <div class="hero-sub">青弋江畔 · 宣纸之乡</div>
             </div>
         </div>
-        <div class="hero-tagline serif">山水、古村、红色旧址与一张宣纸的故事，都在这一页。</div>
+        <div class="hero-tagline serif">冬日潭雾、雪后古村、一炉暖汤与一张宣纸的故事，都在这一页。</div>
         <svg class="hero-mtn" viewBox="0 0 375 80" preserveAspectRatio="none">
             <path d="M0 80L38 48l30 20 42-38 38 34 32-22 42 30 34-30 38 26 41-18 40 30v0H0z" fill="rgba(246,242,232,.07)"/>
             <path d="M0 80l48-22 44 14 46-26 48 24 50-22 46 20 47-16 46 18v10H0z" fill="rgba(246,242,232,.12)"/>
@@ -414,7 +432,7 @@
             </div>
         </div>
         <div class="weather-alert">
-            <span>⚠</span><span><strong>出行提示：</strong>秋季山区早晚温差近10℃，皖南川藏线桃岭段弯多雾重，自驾注意会车减速，勿在弯道停车拍照。</span>
+            <span>⚠</span><span><strong>出行提示：</strong>冬季山区湿冷、早晚温差大，皖南川藏线桃岭段易结薄冰，自驾备防滑措施、会车减速，尽量白天通行。</span>
         </div>
         <div class="weather-hourly">
             <div class="hour-item"><div class="hour-time">19时</div><div class="hour-icon">☁️</div><div class="hour-temp">19°</div></div>
@@ -448,11 +466,11 @@
     <!-- 精选文章 -->
     <div class="section-title"><svg class="ic"><use href="#i-book"/></svg><h2>精选文章</h2><span class="update-badge">五篇</span></div>
     <div class="card">
-        <a class="article-item" href="https://k.sina.cn/article_7880069195_1d5b0504b068016x9w.html" onclick="openLink(this.href);return false;">
+        <a class="article-item" href="https://mp.weixin.qq.com/s?__biz=MzA4ODgwODMxNw==&amp;mid=2651370387&amp;idx=2&amp;sn=b9508cc9c22319c07aaa2226d1978053" onclick="openLink(this.href);return false;">
             <div class="article-num">壹</div>
             <div class="article-info">
-                <div class="article-name">皖南川藏线3天自驾 · 秋日必驾"江南天路"全攻略</div>
-                <div class="article-source">新浪看点 · 落羽杉红叶 + 桃岭六道弯 + 三日行程 · 2026秋季版</div>
+                <div class="article-name">凭黄山门票免费游泾县 · "山城共邀"惠民活动</div>
+                <div class="article-source">微信公众号「泾县文化旅游」· 10家A级景区免首道大门票 · 至2027年5月</div>
             </div>
             <div class="article-arrow">›</div>
         </a>
@@ -464,11 +482,11 @@
             </div>
             <div class="article-arrow">›</div>
         </a>
-        <a class="article-item" href="https://mp.weixin.qq.com/s/LDFegB9lJO9RuUFIlkUV-Q" onclick="openLink(this.href);return false;">
+        <a class="article-item" href="https://mp.weixin.qq.com/s?__biz=MzA4ODgwODMxNw==&amp;mid=2651370051&amp;idx=1&amp;sn=de921bbecda00c183a986af76e04c747" onclick="openLink(this.href);return false;">
             <div class="article-num">叁</div>
             <div class="article-info">
-                <div class="article-name">宝藏小城秋游大放送丨泾县约你一起玩</div>
-                <div class="article-source">微信公众号「泾县文化旅游」· 秋季活动汇总</div>
+                <div class="article-name">皖美宝藏小城丨来泾县过暖冬，福利已备好</div>
+                <div class="article-source">微信公众号「泾县文化旅游」· 暖冬惠民礼包 + 泡汤攻略</div>
             </div>
             <div class="article-arrow">›</div>
         </a>
@@ -491,7 +509,7 @@
     </div>
 
     <!-- 游玩攻略 -->
-    <div class="section-title"><svg class="ic"><use href="#i-compass"/></svg><h2>游玩攻略</h2><span class="update-badge">十月版</span></div>
+    <div class="section-title"><svg class="ic"><use href="#i-compass"/></svg><h2>游玩攻略</h2><span class="update-badge">冬季版</span></div>
     <div class="card">
         <div class="guide-tabs">
             <button class="guide-tab active" onclick="switchGuide(this,'guide-route')">推荐路线</button>
@@ -518,15 +536,28 @@
             </div>
             <div class="route-card" style="border-left-color:#a06a1c;">
                 <div class="route-header">
-                    <div class="route-title">秋季彩林两日</div>
-                    <div class="route-badge" style="background:#a06a1c;">九至十一月</div>
+                    <div class="route-title">暖冬泡汤两日</div>
+                    <div class="route-badge" style="background:#a06a1c;">十二月至二月</div>
                 </div>
                 <div class="route-steps">
-                    <div class="route-step">皖南川藏线</div>
                     <div class="route-step">桃花潭</div>
                     <div class="route-step">查济古村</div>
+                    <div class="route-step">温泉民宿</div>
                 </div>
-                <div class="route-tip">D1 走桃岭六道弯看红叶，傍晚到桃花潭等日落；D2 赶早看潭面晨雾，再去查济拍古村秋色。想拍好照片记得带长焦，早上七点前出门。</div>
+                <div class="route-tip">D1 清晨到桃花潭看冬雾，午后在查济古村慢慢走；D2 住进山间温泉民宿泡私汤。冬季游客少，潭面和古村都清净，泡汤记得提前和民宿约时段。</div>
+            </div>
+            <div class="route-card" style="border-left-color:#3f5a52;">
+                <div class="route-header">
+                    <div class="route-title">凭黄山门票免费游</div>
+                    <div class="route-badge" style="background:#3f5a52;">限时免费</div>
+                </div>
+                <div class="route-steps">
+                    <div class="route-step">黄山核销门票</div>
+                    <div class="route-step">桃花潭</div>
+                    <div class="route-step">宣纸文化园</div>
+                    <div class="route-step">查济</div>
+                </div>
+                <div class="route-tip">"山·城共邀 皖美同行"：携黄山门票线上订单（截图无效）和身份证，30天内到景区窗口登记，即免首道大门票游桃花潭、宣纸文化园、查济、水墨汀溪等10家景区，至2027年5月31日。仅限散客，景交车、竹筏等二次消费另计。</div>
             </div>
             <div class="route-card" style="border-left-color:#b0432f;">
                 <div class="route-header">
@@ -561,8 +592,8 @@
                 <div class="sight-icon"><svg class="ic"><use href="#i-wave"/></svg></div>
                 <div>
                     <div class="sight-name">桃花潭风景区</div>
-                    <div class="sight-tags"><span class="sight-tag">4A景区</span><span class="sight-tag">李白诗作原址</span></div>
-                    <div class="sight-desc">"桃花潭水深千尺"写的就是这里。老街、古渡口都在潭边，秋季清晨常有雾，想拍水面倒影要赶早。门票65元，游船另收费。</div>
+                    <div class="sight-tags"><span class="sight-tag">4A景区</span><span class="sight-tag">李白诗作原址</span><span class="sight-tag">冬季晨雾</span></div>
+                    <div class="sight-desc">"桃花潭水深千尺"写的就是这里。老街、古渡口都在潭边，冬春之交晨雾最盛，薄雾浮在水面，远处马头墙只剩剪影，拍水面要赶早。凭黄山门票可免首道大门票（至2027年5月）。</div>
                 </div>
             </div>
             <div class="sight-card">
@@ -570,7 +601,7 @@
                 <div>
                     <div class="sight-name">查济古村</div>
                     <div class="sight-tags"><span class="sight-tag">明清古建筑群</span><span class="sight-tag">写生胜地</span></div>
-                    <div class="sight-desc">泾县现存最大的古村落，明清老宅连成片，美术生常年来此写生。巷子多，容易走重复路，进村先留意桥和祠堂的位置。门票65元。</div>
+                    <div class="sight-desc">泾县现存最大的古村落，明清老宅连成片，美术生常年来此写生。雪后马头墙黑白分明，最出片。巷子多，容易走重复路，进村先留意桥和祠堂的位置。门票65元。</div>
                 </div>
             </div>
             <div class="sight-card">
@@ -578,15 +609,15 @@
                 <div>
                     <div class="sight-name">皖南川藏线</div>
                     <div class="sight-tags"><span class="sight-tag">自驾线路</span><span class="sight-tag">免费通行</span></div>
-                    <div class="sight-desc">全程约120公里山路，桃岭段连续发卡弯，会车务必减速。九到十一月沿线红叶转色，是一年里最好看的时段。节假日车多，尽量八点前上路。</div>
+                    <div class="sight-desc">全程约120公里山路，桃岭段连续发卡弯，会车务必减速。冬季山间常有薄雾甚至结薄冰，备防滑链、尽量白天走，雪后初晴云海最壮观。节假日车多，尽量八点前上路。</div>
                 </div>
             </div>
             <div class="sight-card">
                 <div class="sight-icon"><svg class="ic"><use href="#i-tree"/></svg></div>
                 <div>
                     <div class="sight-name">水墨汀溪</div>
-                    <div class="sight-tags"><span class="sight-tag">溪谷步道</span><span class="sight-tag">夏季漂流</span></div>
-                    <div class="sight-desc">溪水浅而清，适合带孩子玩水，两岸竹林密，走步道不晒。漂流只在夏季开放。门票60元，漂流另计。</div>
+                    <div class="sight-tags"><span class="sight-tag">溪谷步道</span><span class="sight-tag">竹林氧吧</span></div>
+                    <div class="sight-desc">被森林环抱的"天然氧吧"，溪水清冽，两岸竹林层叠。冬季人少，沿亲水栈道慢慢走，雾起时前头几步的人影都淡成墨。漂流夏季才开，门票60元。</div>
                 </div>
             </div>
             <div class="sight-card">
@@ -594,7 +625,7 @@
                 <div>
                     <div class="sight-name">宣纸文化园</div>
                     <div class="sight-tags"><span class="sight-tag">人类非遗</span><span class="sight-tag">捞纸体验</span></div>
-                    <div class="sight-desc">能看完整条宣纸生产线，捞纸体验值得排队。想买纸可以园内先比价，认准正规厂家。门票45元，含讲解。</div>
+                    <div class="sight-desc">能看完整条宣纸生产线，捞纸体验值得排队。园内宣家大院是《种墨园》核心场景1:1实景复刻，剧粉可来打卡。想买纸先比价，门票45元，含讲解。</div>
                 </div>
             </div>
             <div class="sight-card">
@@ -610,7 +641,7 @@
                 <div>
                     <div class="sight-name">绿林谷</div>
                     <div class="sight-tags"><span class="sight-tag">峡谷步道</span><span class="sight-tag">人少清静</span></div>
-                    <div class="sight-desc">3.5公里原生态峡谷，秋季红叶多，游人比桃岭少得多。漂流项目只在五到八月开放。停车免费，人均50-80元。</div>
+                    <div class="sight-desc">3.5公里原生态峡谷，游人比桃岭少得多，冬季来更清静。溪水常年不断，适合慢慢走路呼吸。漂流只在五到八月开放，停车免费，人均50-80元。</div>
                 </div>
             </div>
         </div>
@@ -621,13 +652,13 @@
                 <div class="route-title" style="margin-bottom:8px;"><svg class="ic" style="color:#3f5a52;"><use href="#i-road"/></svg> 交通</div>
                 <div class="route-tip">• 高铁：泾县站直达，合肥约1.5小时，南京约1.5小时，上海2.5-3小时<br>• 自驾：合肥2小时，南京、杭州约2.5小时，上海3.5小时<br>• 景点之间距离远，公共交通不便，建议自驾或租车<br>• 皖南川藏线弯多路窄，新手谨慎，尽量不夜行</div>
             </div>
-            <div class="route-card" style="border-left-color:#a06a1c;">
+            <div class="route-card" style="border-left-color:#4a6a5f;">
                 <div class="route-title" style="margin-bottom:8px;">最佳时节</div>
-                <div class="route-tip">• 春（3-5月）：桃花潭一带花期的尾巴，油菜花还在<br>• 夏（6-8月）：绿林谷、月亮湾玩水，汀溪避暑<br>• 秋（9-11月）：川藏线红叶转色，全年最好的季节<br>• 冬：游客少，古村清净，适合不赶时间的慢游</div>
+                <div class="route-tip">• 冬（12-2月）：本季主打——潭雾、雪后古村、温泉泡汤，游客少、慢慢逛<br>• 春（3-5月）：桃花潭一带花期，油菜花铺满山谷<br>• 夏（6-8月）：绿林谷、月亮湾玩水，汀溪避暑漂流<br>• 秋（9-11月）：川藏线红叶转色，落羽杉林像油画</div>
             </div>
             <div class="route-card" style="border-left-color:#b0432f;">
                 <div class="route-title" style="margin-bottom:8px;"><svg class="ic" style="color:#b0432f;"><use href="#i-bowl"/></svg> 吃什么</div>
-                <div class="route-tip">• 茂林糊：当地宴席头道菜，口感滑润<br>• 琴鱼蒸蛋：琴鱼是青弋江特产，做汤蒸蛋都鲜<br>• 桃花潭清蒸白鱼：江边现捕，看季节<br>• 土灶锅巴饭：柴火烧出来的锅巴，孩子最喜欢<br>• 秋季还有板栗烧鸡、桂花糕，汀溪兰香茶秋天回甘更明显</div>
+                <div class="route-tip">• 茂林糊：当地宴席头道菜，口感滑润<br>• 琴鱼蒸蛋：琴鱼是青弋江特产，做汤蒸蛋都鲜<br>• 桃花潭清蒸白鱼：江边现捕，看季节<br>• 土灶锅巴饭：柴火烧出来的锅巴，孩子最喜欢<br>• 冬日宜吃：吊炉火锅、毛豆腐、笋干烧肉、农家土鸡汤，暖身下饭；围炉煮茶配汀溪兰香茶</div>
             </div>
         </div>
 
@@ -644,9 +675,9 @@
                 <a class="platform-btn toutiao" href="https://www.toutiao.com/search/?keyword=%E6%B3%BE%E5%8E%BF%E6%97%85%E6%B8%B8%E6%94%BB%E7%95%A5" onclick="openLink(this.href);return false;">今日头条</a>
             </div>
             <div class="search-tip">
-                想看真实游客的照片和踩坑记录，可以在小红书搜「泾县秋游」「皖南川藏线秋色」「查济古村」，或者微信关注「泾县文化旅游」「泾县之窗」「泾县文旅投」，有活动和新政策都会先在这几个号上发。
+                想看真实游客的照片和踩坑记录，可以在小红书搜「泾县冬游」「泾县泡汤」「皖南川藏线雪景」「查济古村」，或者微信关注「泾县文化旅游」「泾县之窗」「泾县文旅投」，温泉优惠和惠民政策都先在这几个号上发。
             </div>
-            <a class="guide-link-btn" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B3%BE%E5%8E%BF%E7%A7%8B%E6%B8%B8&type=51" onclick="openLink(this.href);return false;">小红书搜「泾县秋游」</a>
+            <a class="guide-link-btn" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B3%BE%E5%8E%BF%E5%86%AC%E6%B8%B8&type=51" onclick="openLink(this.href);return false;">小红书搜「泾县冬游」</a>
             <a class="guide-link-btn wechat" href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzI0MDAyNzM3OA==&scene=124#wechat_redirect" onclick="openLink(this.href);return false;">关注「泾县之窗」公众号</a>
         </div>
     </div>
@@ -875,9 +906,9 @@
         <div class="stay-item">
             <div class="stay-icon"><svg class="ic"><use href="#i-tree"/></svg></div>
             <div>
-                <div class="stay-name">水墨汀溪、月亮湾沿线山居</div>
-                <div class="stay-price">约150-400元/晚</div>
-                <div class="stay-desc">农家乐兼民宿，靠山面竹，夏天凉快。山区夜里温度低，秋冬入住先确认有没有空调或地暖。</div>
+                <div class="stay-name">温泉民宿（月亮湾、汀溪一带）</div>
+                <div class="stay-price">约300-800元/晚</div>
+                <div class="stay-desc">入冬泡私汤正当时，多家民宿有"住宿+温泉+早餐"套餐，比单订划算。部分要提前约泡汤时段，订房时问清含不含温泉、有没有地暖。</div>
             </div>
         </div>
     </div>
@@ -917,6 +948,28 @@
             window.open('https://map.baidu.com/search/' + encodeURIComponent(keyword));
         }
     }
+
+    // 冬季飘雪：轻量、随机、尊重减少动态偏好
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var box = document.getElementById('snow');
+        if (!box) return;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < 26; i++) {
+            var f = document.createElement('i');
+            var size = 2 + Math.random() * 4;
+            f.className = 'flake';
+            f.style.width = size + 'px';
+            f.style.height = size + 'px';
+            f.style.left = (Math.random() * 100).toFixed(2) + '%';
+            f.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+            f.style.setProperty('--drift', Math.round((Math.random() - 0.5) * 120) + 'px');
+            f.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + 's';
+            f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+            frag.appendChild(f);
+        }
+        box.appendChild(frag);
+    })();
 </script>
 </body>
 </html>
